@@ -80,7 +80,7 @@ kbd{font-family:var(--cod);background:var(--creme);color:var(--tinta);border:2px
  <div class="capa">
   <h1>CAVALEIRO INCANSÁVEL</h1>
   <p>RPG de turnos em Python organizado em módulos e testes</p>
-    <p style="font-size:19px">Alunos: Paulo Henrique Nativo Tavares, Gabriel</p>
+    <h3 style="font-size:19px">Alunos: Gabriel França, Paulo Henrique Nativo Tavares</h3>
  </div>
 </section>
 
@@ -89,9 +89,9 @@ kbd{font-family:var(--cod);background:var(--creme);color:var(--tinta);border:2px
  <div class="cols">
   <div class="txt"><ul>
    <li>Jogo de combate em <b>turnos</b> focado no <b>cavaleiro</b> enfrentando monstros.</li>
-   <li>Conta com <b>cenário</b> (<code>cenario.png</code>) e animações por sequência de quadros PNG.</li>
-   <li>Possui vários tipos de inimigos: <b>slime</b>, <b>goblin</b>, <b>esqueleto</b>, <b>orc</b> e <b>dragão</b>.</li>
-   <li>Separado em cinco módulos independentes e coordenados em <code>jogo_turnos/</code>.</li>
+   <li>Conta com <b>cenário</b> e animações por sequência de quadros PNG.</li>
+   <li>Possui alguns inimigos: <b>slime</b>, <b>goblin</b>, <b>esqueleto</b>, <b>orc</b> e <b>dragão</b>.</li>
+   <li>Separado em cinco módulos independentes e coordenados.</li>
    <li>Inclui testes unitários para validar animação, fluxo e lógica.</li>
   </ul></div>
   <div class="vis">
@@ -117,13 +117,13 @@ kbd{font-family:var(--cod);background:var(--creme);color:var(--tinta);border:2px
 <section class="slide"><h2>Estrutura completa: os 5 módulos</h2>
  <div class="grade">
   <div class="card"><h3>main.py</h3>Porta de entrada: inicia o Pygame, cria a janela, roda o laço a <b>60 FPS</b>, lê eventos, desenha a interface e encerra corretamente.</div>
-  <div class="card"><h3>fluxo.py</h3>Maestro do ritmo: define fases da luta, espera por decisão, animações de ataque e pausas temporizadas, sem conhecer a interface visual.</div>
-  <div class="card"><h3>logica.py</h3>Coração das regras: atributos (vida máxima, dano), redução por defesa e poções de cura. Código matemático e de estados, sem Pygame.</div>
-  <div class="card"><h3>animador.py</h3>Visual dinâmico: define quadros de parado/ataque, calcula tempo de cada frame e emite eventos como o momento exato do golpe.</div>
+  <div class="card"><h3>fluxo.py</h3>Maestro do ritmo: define fases da luta, espera por decisões, animações de ataque e pausas temporizadas, sem conhecer a interface visual.</div>
+  <div class="card"><h3>logica.py</h3>Coração das regras: fica responsável pelos atributos (vida máxima, dano), redução por defesa e poções de cura. Código matemático e de estados, sem Pygame.</div>
+  <div class="card"><h3>animador.py</h3>Visual dinâmico: define quando os quadros estão parados ou em ataque, calcula o tempo de cada frame e emite eventos como o momento exato do golpe.</div>
   <div class="card"><h3>recursos.py</h3>Ponte com arquivos: carrega cenário e sprites, redimensiona e gera retângulos coloridos de reserva se faltar algum arquivo.</div>
   <div class="card"><h3>Coordenação</h3>Cada camada tem uma responsabilidade clara, permitindo evoluir e testar o jogo sem misturar tudo.</div>
  </div>
- <div class="fluxo"><span>main.py (60 FPS)</span><em>→</em><span>fluxo.py</span><em>→</em><span>logica.py</span><em>→</em><span>animador.py</span><em>→</em><span>recursos.py</span></div>
+ <div class="fluxo"><span>main.py</span><em>→</em><span>fluxo.py</span><em>→</em><span>logica.py</span><em>→</em><span>animador.py</span><em>→</em><span>recursos.py</span></div>
 </section>
 
 <!-- 4. MAIN.PY E RECURSOS.PY -->
@@ -188,7 +188,6 @@ def usar_pocao(lutador, cura=25):
   <div class="txt"><ul>
    <li><code>animador.py</code> lê as definições de sprites para quadros de parado ou atacando.</li>
    <li>Calcula o <b>tempo de exibição de cada frame</b> e emite eventos cruciais, como o instante exato de aplicar o golpe.</li>
-   <li>O cavaleiro possui 6 quadros de ataque (<code>sprits_atkcav0.png</code> a <code>5.png</code>).</li>
   </ul></div>
   <div class="vis">
    <div class="card">
@@ -258,13 +257,23 @@ def test_reducao_por_defesa():
 <!-- 9. ENCERRAMENTO -->
 <section class="slide final">
  <h2>Cavaleiro Incansável</h2>
- <p style="font-size:22px">Cinco módulos isolados e coordenados: <code>main.py</code>, <code>fluxo.py</code>, <code>logica.py</code>, <code>animador.py</code> e <code>recursos.py</code>.</p>
+ <p style="font-size:22px">Cinco módulos isolados e coordenados: <code>main</code>, <code>fluxo</code>, <code>logica</code>, <code>animador</code> e <code>recursos</code>.</p>
  <div class="grade">
   <div class="card"><h3>Executar o jogo</h3><code>python3 main.py</code><br><span style="font-size:14px">(dentro de <code>jogo_turnos/</code>)</span></div>
   <div class="card"><h3>Sprites</h3><code>assets/cavaleiro/</code>, <code>slime/</code>, <code>goblin/</code>, <code>esqueleto/</code>, <code>orc/</code>, <code>dragao/</code> e <code>cenario.png</code>.</div>
   <div class="card"><h3>Módulos</h3><code>main.py</code>, <code>recursos.py</code>, <code>animador.py</code>, <code>fluxo.py</code>, <code>logica.py</code>.</div>
  </div>
 </section>
+
+<!-- 20. ENCERRAMENTO -->
+<section class="slide final">
+ <h2>Cavaleiro Incansável</h2>
+<h1 style="font-size: 50px; display: flex; justify-content: center; align-items: center; height: 80vh; margin: 0; text-align: center;">
+  Muito obrigado pela sua atenção.
+</h1>
+
+</section>
+
 
 </div>
 
@@ -395,7 +404,7 @@ document.querySelectorAll('pre[data-hl]').forEach(p=>{
       estado.animTimer--;
       if(estado.animTimer<=0){
         estado.frameIdx=0;
-        estado.hpInim=Math.max(0,estado.hpInim-15);
+        estado.hpInim=Math.max(0,estado.hpInim-50);
         if(estado.hpInim===0){
           if(estado.idxInim<inimigos.length-1){
             estado.idxInim++;
