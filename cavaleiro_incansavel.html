@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cavaleiro Incansável — Como o jogo funciona</title>
+<style>
+/* ===== Tema: fantasia medieval noturna — noite de castelo, ouro de brasão, vermelho de estandarte, pergaminho ===== */
+:root{--tinta:#120f1f;--noite:#1a1535;--creme:#f3e6c4;--ouro:#f2b632;--ouro-escuro:#b8862b;--sangue:#a82633;--acao:#3fa7ff;--pedra:#3a3650;
+ --titulo:"Palatino Linotype","Book Antiqua",Palatino,"P052","URW Palladio L",Georgia,serif;--texto:"Trebuchet MS","Segoe UI",Verdana,sans-serif;--cod:"DejaVu Sans Mono",Consolas,monospace}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--tinta);font-family:var(--texto);color:var(--creme)}
+/* Palco 16:9: tochas, lua, estrelas, silhueta do castelo e céu de crepúsculo */
+#palco{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:top left;overflow:hidden;
+ background:
+  radial-gradient(circle 190px at 3% 96%,rgba(255,150,40,.40),transparent),
+  radial-gradient(circle 190px at 97% 96%,rgba(255,150,40,.40),transparent),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1650 220' preserveAspectRatio='none'%3E%3Cpath fill='%230a0815' d='M0 220 L0 150 L0 138 L14 138 L14 150 L28 150 L28 138 L42 138 L42 150 L56 150 L56 138 L70 138 L70 150 L84 150 L110 150 L110 70 L110 58 L124 58 L124 70 L138 70 L138 58 L152 58 L152 70 L166 70 L180 70 L180 140 L180 128 L194 128 L194 140 L208 140 L208 128 L222 128 L222 140 L236 140 L236 128 L250 128 L250 140 L264 140 L264 128 L278 128 L278 140 L292 140 L300 140 L300 95 L300 83 L314 83 L314 95 L328 95 L328 83 L342 83 L342 95 L356 95 L356 83 L370 83 L370 95 L384 95 L390 95 L390 30 L390 18 L404 18 L404 30 L418 30 L418 18 L432 18 L432 30 L446 30 L454 30 L454 135 L454 123 L468 123 L468 135 L482 135 L482 123 L496 123 L496 135 L510 135 L510 123 L524 123 L524 135 L538 135 L554 135 L554 120 L554 108 L568 108 L568 120 L582 120 L582 108 L596 108 L596 120 L610 120 L610 108 L624 108 L624 120 L638 120 L638 108 L652 108 L652 120 L666 120 L684 120 L684 55 L684 43 L698 43 L698 55 L712 55 L712 43 L726 43 L726 55 L740 55 L760 55 L760 148 L760 136 L774 136 L774 148 L788 148 L788 136 L802 136 L802 148 L816 148 L816 136 L830 136 L830 148 L844 148 L844 136 L858 136 L858 148 L872 148 L880 148 L880 100 L880 88 L894 88 L894 100 L908 100 L908 88 L922 88 L922 100 L936 100 L936 88 L950 88 L950 100 L964 100 L970 100 L970 15 L970 3 L984 3 L984 15 L998 15 L998 3 L1012 3 L1012 15 L1026 15 L1040 15 L1040 140 L1040 128 L1054 128 L1054 140 L1068 140 L1068 128 L1082 128 L1082 140 L1096 140 L1096 128 L1110 128 L1110 140 L1124 140 L1150 140 L1150 125 L1150 113 L1164 113 L1164 125 L1178 125 L1178 113 L1192 113 L1192 125 L1206 125 L1206 113 L1220 113 L1220 125 L1234 125 L1234 113 L1248 113 L1248 125 L1262 125 L1280 125 L1280 70 L1280 58 L1294 58 L1294 70 L1308 70 L1308 58 L1322 58 L1322 70 L1336 70 L1360 70 L1360 150 L1360 138 L1374 138 L1374 150 L1388 150 L1388 138 L1402 138 L1402 150 L1416 150 L1416 138 L1430 138 L1430 150 L1444 150 L1444 138 L1458 138 L1458 150 L1472 150 L1480 150 L1480 110 L1480 98 L1494 98 L1494 110 L1508 110 L1508 98 L1522 98 L1522 110 L1536 110 L1536 98 L1550 98 L1550 110 L1564 110 L1580 110 L1580 45 L1580 33 L1594 33 L1594 45 L1608 45 L1608 33 L1622 33 L1622 45 L1636 45 L1650 45 L1650 220 Z'/%3E%3Crect x='141' y='94' width='8' height='14' rx='4' fill='%23f2b632' opacity='.85'/%3E%3Crect x='341' y='119' width='8' height='14' rx='4' fill='%23f2b632' opacity='.85'/%3E%3Crect x='418' y='54' width='8' height='14' rx='4' fill='%23f2b632' opacity='.85'/%3E%3Crect x='418' y='88' width='8' height='14' rx='4' fill='%23f2b632' opacity='.85'/%3E%3Crect x='718' y='79' width='8' height='14' rx='4' fill='%23f2b632' opacity='.85'/%3E%3Crect x='718' y='113' width='8' height='14' rx='4' fill='%23f2b632' opacity='.85'/%3E%3Crect x='921' y='124' width='8' height='14' rx='4' fill='%23f2b632' opacity='.85'/%3E%3Crect x='1001' y='39' width='8' height='14' rx='4' fill='%23f2b632' opacity='.85'/%3E%3Crect x='1001' y='73' width='8' height='14' rx='4' fill='%23f2b632' opacity='.85'/%3E%3Crect x='1316' y='94' width='8' height='14' rx='4' fill='%23f2b632' opacity='.85'/%3E%3Crect x='1611' y='69' width='8' height='14' rx='4' fill='%23f2b632' opacity='.85'/%3E%3Crect x='1611' y='103' width='8' height='14' rx='4' fill='%23f2b632' opacity='.85'/%3E%3C/svg%3E") bottom 32px left 0/100% 210px no-repeat,
+  radial-gradient(circle 36px at 85% 15%,#fff3c8 98%,transparent 100%),
+  radial-gradient(circle 170px at 85% 15%,rgba(255,235,170,.26),transparent),
+  radial-gradient(1.6px 1.6px at 6% 12%,#fff 50%,transparent 52%),radial-gradient(1.6px 1.6px at 14% 34%,#fff 50%,transparent 52%),radial-gradient(1.6px 1.6px at 22% 8%,#fff 50%,transparent 52%),radial-gradient(1.6px 1.6px at 31% 22%,#fff 50%,transparent 52%),radial-gradient(1.6px 1.6px at 40% 12%,#fff 50%,transparent 52%),radial-gradient(1.6px 1.6px at 47% 30%,#fff 50%,transparent 52%),radial-gradient(1.6px 1.6px at 55% 7%,#fff 50%,transparent 52%),radial-gradient(1.6px 1.6px at 63% 24%,#fff 50%,transparent 52%),radial-gradient(1.6px 1.6px at 70% 11%,#fff 50%,transparent 52%),radial-gradient(1.6px 1.6px at 77% 32%,#fff 50%,transparent 52%),radial-gradient(1.6px 1.6px at 91% 9%,#fff 50%,transparent 52%),radial-gradient(1.6px 1.6px at 96% 27%,#fff 50%,transparent 52%),radial-gradient(1.6px 1.6px at 10% 50%,#fff 50%,transparent 52%),radial-gradient(1.6px 1.6px at 36% 44%,#fff 50%,transparent 52%),radial-gradient(1.6px 1.6px at 60% 46%,#fff 50%,transparent 52%),radial-gradient(1.6px 1.6px at 88% 45%,#fff 50%,transparent 52%),
+  linear-gradient(180deg,#0c0a1d 0%,#1d1740 45%,#43284f 80%,#6b3a4c 100%)}
+#palco::after{content:"";position:absolute;left:0;right:0;bottom:0;height:32px;border-top:4px solid var(--ouro-escuro);
+ background:linear-gradient(0deg,rgba(0,0,0,.4) 2px,transparent 2px) 0 0/100% 14px,repeating-linear-gradient(90deg,transparent 0 70px,rgba(0,0,0,.4) 70px 72px),var(--pedra)}
+.slide{position:absolute;inset:0;padding:38px 58px 56px;opacity:0;visibility:hidden;transform:translateX(60px);transition:opacity .4s,transform .4s,visibility .4s}
+.slide.on{opacity:1;visibility:visible;transform:none;z-index:2}
+.slide.antes{transform:translateX(-60px)}
+h1,h2{font-family:var(--titulo);font-weight:900;letter-spacing:.3px}
+h2{font-size:40px;margin-bottom:22px;display:inline-block;padding-bottom:6px;color:var(--creme);text-shadow:3px 3px 0 #000;border-bottom:5px double var(--ouro)}
+.cols{display:grid;grid-template-columns:5fr 6fr;gap:30px;height:545px}
+.txt{font-size:19.5px;line-height:1.45;text-shadow:1px 1px 0 rgba(0,0,0,.6)}
+.txt li{margin:0 0 11px 20px}
+.txt li::marker{color:var(--ouro)}
+.txt b{background:var(--ouro);color:var(--tinta);padding:0 5px;border-radius:4px;text-shadow:none}
+.txt code,.card code{font-family:var(--cod);font-size:.85em;background:var(--creme);color:var(--tinta);border:2px solid var(--ouro-escuro);border-radius:5px;padding:0 4px;text-shadow:none}
+.vis{display:flex;flex-direction:column;gap:12px;min-width:0}
+/* Cartões de pergaminho com moldura dourada */
+.card{background:linear-gradient(160deg,#f7ecd0,#e8d6a6);color:var(--tinta);border:3px solid var(--ouro-escuro);border-radius:10px;box-shadow:6px 6px 0 rgba(0,0,0,.55),inset 0 0 0 2px rgba(18,15,31,.85);padding:14px 18px}
+.card h3{font-family:var(--titulo);color:#6e1620}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grade .card{font-size:16.5px;line-height:1.35}
+.grade h3{font-size:20px;margin-bottom:4px}
+.sprite-linha{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.sprite-linha img{height:58px;width:auto;image-rendering:pixelated;border:2px solid var(--tinta);border-radius:8px;background:#cdbd92;padding:4px}
+canvas{width:100%;border:3px solid var(--ouro-escuro);border-radius:10px;box-shadow:6px 6px 0 rgba(0,0,0,.55);background:#1f1d2e}
+.dica{font-size:15px;margin-top:-2px;color:#e7d9b2}
+pre.code{background:#0d0b18;color:#eceaf8;border-radius:10px;border:3px solid var(--ouro-escuro);box-shadow:6px 6px 0 rgba(0,0,0,.55);padding:12px 0;font:14px/1.46 var(--cod);overflow:hidden;text-shadow:none}
+.ln{display:block;padding:0 16px;white-space:pre;border-left:5px solid transparent}
+.ln.hot{background:rgba(242,182,50,.2);border-left-color:var(--ouro)}
+.c{color:#8e8ab0;font-style:italic}.s{color:#9be68f}.k{color:#ff8fa3}.n{color:#ffd228}.f{color:#6fd0ff}
+/* Capa */
+.capa{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%;padding-bottom:60px}
+.capa h1{font-size:96px;line-height:1.02;color:var(--ouro);-webkit-text-stroke:6px var(--tinta);paint-order:stroke fill;text-shadow:6px 6px 0 #6e1620,0 0 40px rgba(242,182,50,.35)}
+.capa h1::after{content:"";display:block;width:420px;height:6px;margin:18px auto 4px;background:linear-gradient(90deg,transparent,var(--ouro),transparent)}
+.capa p{font-size:24px;margin-top:14px;color:var(--creme);text-shadow:2px 2px 0 #000}
+.heroi-capa{position:absolute;left:70px;bottom:44px;height:120px;image-rendering:pixelated;filter:drop-shadow(0 0 14px rgba(63,167,255,.55));animation:respirar .8s ease-in-out infinite alternate;z-index:3}
+@keyframes respirar{to{transform:translateY(-6px)}}
+/* Fluxo: estandartes vermelhos */
+.fluxo{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.fluxo span{padding:8px 14px;background:var(--sangue);color:var(--creme);border:3px solid var(--ouro-escuro);border-radius:8px 8px 18px 18px;font-weight:700;box-shadow:3px 3px 0 rgba(0,0,0,.5)}
+.fluxo em{font-style:normal;font-weight:900;color:var(--ouro)}
+.final{text-align:center}.final h2{font-size:52px}
+.final p{text-shadow:2px 2px 0 #000}
+.final .grade{margin-top:20px;text-align:left}
+kbd{font-family:var(--cod);background:var(--creme);color:var(--tinta);border:2px solid var(--ouro-escuro);border-bottom-width:4px;border-radius:6px;padding:0 7px;text-shadow:none}
+#barra{position:fixed;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--tinta);border-top:2px solid var(--ouro-escuro);color:#fff;z-index:9;font-size:15px}
+#barra button{font:700 15px var(--texto);background:var(--creme);color:var(--tinta);border:2px solid var(--ouro-escuro);border-radius:8px;padding:4px 14px;cursor:pointer}
+#barra button:hover,#barra button:focus-visible{background:var(--ouro);outline:none}
+#prog{flex:1;height:10px;background:#3a3654;border-radius:6px;overflow:hidden}
+#prog div{height:100%;width:0;background:linear-gradient(90deg,var(--sangue),var(--ouro));transition:width .35s}
+@media (prefers-reduced-motion:reduce){.slide,#prog div{transition:none}.heroi-capa{animation:none}}
+</style>
+</head>
+<body>
+<div id="palco">
+
+<!-- 1. CAPA -->
+<section class="slide">
+ <img class="heroi-capa" data-asset="cavaleiro/sprits_atkcav0.png" alt="Cavaleiro">
+ <div class="capa">
+  <h1>CAVALEIRO INCANSÁVEL</h1>
+  <p>RPG de turnos em Python organizado em módulos e testes</p>
+    <p style="font-size:19px">Alunos: Paulo Henrique Nativo Tavares, Gabriel</p>
+ </div>
+</section>
+
+<!-- 2. VISÃO GERAL -->
+<section class="slide"><h2>Visão geral do jogo</h2>
+ <div class="cols">
+  <div class="txt"><ul>
+   <li>Jogo de combate em <b>turnos</b> focado no <b>cavaleiro</b> enfrentando monstros.</li>
+   <li>Conta com <b>cenário</b> (<code>cenario.png</code>) e animações por sequência de quadros PNG.</li>
+   <li>Possui vários tipos de inimigos: <b>slime</b>, <b>goblin</b>, <b>esqueleto</b>, <b>orc</b> e <b>dragão</b>.</li>
+   <li>Separado em cinco módulos independentes e coordenados em <code>jogo_turnos/</code>.</li>
+   <li>Inclui testes unitários para validar animação, fluxo e lógica.</li>
+  </ul></div>
+  <div class="vis">
+   <div class="card">
+    <h3>Elenco de personagens e monstros</h3>
+    <div class="sprite-linha">
+     <img data-asset="cavaleiro/sprits_atkcav0.png" alt="Cavaleiro">
+     <img data-asset="slime/sprite_slime0.png" alt="Slime">
+     <img data-asset="goblin/sprite_globin0.png" alt="Goblin">
+     <img data-asset="esqueleto/sprite_esqueleto0.png" alt="Esqueleto">
+     <img data-asset="orc/sprite_orc0.png" alt="Orc">
+     <img data-asset="dragao/sprite_dragao0.png" alt="Dragão">
+    </div>
+   </div>
+   <div class="card">
+    <p>Cada parte do sistema opera de forma isolada e coordenada: entrada e tela, ritmo dos turnos, regras matemáticas, animação e carregamento de arquivos.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 3. OS 5 MÓDULOS PRINCIPAIS -->
+<section class="slide"><h2>Estrutura completa: os 5 módulos</h2>
+ <div class="grade">
+  <div class="card"><h3>main.py</h3>Porta de entrada: inicia o Pygame, cria a janela, roda o laço a <b>60 FPS</b>, lê eventos, desenha a interface e encerra corretamente.</div>
+  <div class="card"><h3>fluxo.py</h3>Maestro do ritmo: define fases da luta, espera por decisão, animações de ataque e pausas temporizadas, sem conhecer a interface visual.</div>
+  <div class="card"><h3>logica.py</h3>Coração das regras: atributos (vida máxima, dano), redução por defesa e poções de cura. Código matemático e de estados, sem Pygame.</div>
+  <div class="card"><h3>animador.py</h3>Visual dinâmico: define quadros de parado/ataque, calcula tempo de cada frame e emite eventos como o momento exato do golpe.</div>
+  <div class="card"><h3>recursos.py</h3>Ponte com arquivos: carrega cenário e sprites, redimensiona e gera retângulos coloridos de reserva se faltar algum arquivo.</div>
+  <div class="card"><h3>Coordenação</h3>Cada camada tem uma responsabilidade clara, permitindo evoluir e testar o jogo sem misturar tudo.</div>
+ </div>
+ <div class="fluxo"><span>main.py (60 FPS)</span><em>→</em><span>fluxo.py</span><em>→</em><span>logica.py</span><em>→</em><span>animador.py</span><em>→</em><span>recursos.py</span></div>
+</section>
+
+<!-- 4. MAIN.PY E RECURSOS.PY -->
+<section class="slide"><h2><code>main.py</code> e <code>recursos.py</code></h2>
+ <div class="cols">
+  <div class="txt"><ul>
+   <li><code>main.py</code> inicializa o Pygame, cria a janela e mantém o laço contínuo a <b>60 quadros por segundo</b>, tratando teclado/mouse, desenho e fechamento.</li>
+   <li><code>recursos.py</code> carrega cenário e sprites, redimensiona e aplica <b>retângulos coloridos de reserva</b> caso algum arquivo falte.</li>
+  </ul></div>
+  <div class="vis">
+   <pre class="code" data-hl>
+<span class="c"># main.py — porta de entrada e laço principal a 60 FPS</span>
+while rodando:
+»   relogio.tick(60)
+    for evento in pygame.event.get():
+        if evento.type == pygame.QUIT:
+»           rodando = False
+    desenhar_interface(tela, estado)</pre>
+   <pre class="code" data-hl>
+<span class="c"># recursos.py — redimensionamento e retângulo de reserva</span>
+def carregar_sprite(caminho, tamanho, cor_reserva):
+    if not os.path.exists(caminho):
+»       surf = pygame.Surface(tamanho)
+»       surf.fill(cor_reserva)
+        return surf
+    return pygame.transform.scale(pygame.image.load(caminho), tamanho)</pre>
+  </div>
+ </div>
+</section>
+
+<!-- 5. FLUXO.PY E LOGICA.PY -->
+<section class="slide"><h2><code>fluxo.py</code> e <code>logica.py</code></h2>
+ <div class="cols">
+  <div class="txt"><ul>
+   <li><code>fluxo.py</code> atua como maestro: controla espera por decisão, ataques de jogador/inimigo e pausas temporizadas sem conhecer a interface visual.</li>
+   <li><code>logica.py</code> guarda atributos (vida máxima, dano), redução de dano por defesa e poções de cura — pura matemática e estado, sem Pygame.</li>
+  </ul></div>
+  <div class="vis">
+   <pre class="code" data-hl>
+<span class="c"># fluxo.py — fases, espera por decisão e pausa temporizada</span>
+if fase == "ESPERA_DECISAO" and acao_escolhida:
+»   fase = "ATAQUE_JOGADOR"
+»   timer_pausa = 0.6
+elif fase == "PAUSA_TEMPORIZADA":
+    timer_pausa -= dt
+    if timer_pausa &lt;= 0: fase = "ESPERA_DECISAO"</pre>
+   <pre class="code" data-hl>
+<span class="c"># logica.py — defesa e poção de cura (sem Pygame)</span>
+def aplicar_golpe(atacante, alvo):
+»   dano_real = max(1, atacante.dano - alvo.defesa)
+    alvo.hp = max(0, alvo.hp - dano_real)
+
+def usar_pocao(lutador, cura=25):
+»   lutador.hp = min(lutador.hp_max, lutador.hp + cura)</pre>
+  </div>
+ </div>
+</section>
+
+<!-- 6. ANIMADOR.PY E SPRITES -->
+<section class="slide"><h2><code>animador.py</code> e animação por quadros</h2>
+ <div class="cols">
+  <div class="txt"><ul>
+   <li><code>animador.py</code> lê as definições de sprites para quadros de parado ou atacando.</li>
+   <li>Calcula o <b>tempo de exibição de cada frame</b> e emite eventos cruciais, como o instante exato de aplicar o golpe.</li>
+   <li>O cavaleiro possui 6 quadros de ataque (<code>sprits_atkcav0.png</code> a <code>5.png</code>).</li>
+  </ul></div>
+  <div class="vis">
+   <div class="card">
+    <h3>Quadros do ataque do cavaleiro</h3>
+    <div class="sprite-linha">
+     <img data-asset="cavaleiro/sprits_atkcav0.png" alt="0">
+     <img data-asset="cavaleiro/sprits_atkcav1.png" alt="1">
+     <img data-asset="cavaleiro/sprits_atkcav2.png" alt="2">
+     <img data-asset="cavaleiro/sprits_atkcav3.png" alt="3">
+     <img data-asset="cavaleiro/sprits_atkcav4.png" alt="4">
+     <img data-asset="cavaleiro/sprits_atkcav5.png" alt="5">
+    </div>
+   </div>
+   <pre class="code" data-hl>
+<span class="c"># animador.py — tempo de frame e emissão do evento de golpe</span>
+def atualizar(self, dt):
+    self.tempo += dt
+    if self.tempo &gt;= self.duracao_frame:
+»       self.tempo = 0
+»       self.indice = (self.indice + 1) % len(self.quadros)
+»       if self.indice == self.frame_golpe:
+            return "EVENTO_GOLPE"</pre>
+  </div>
+ </div>
+</section>
+
+<!-- 7. SIMULAÇÃO DE TURNOS E ATAQUE (DEMO) -->
+<section class="slide"><h2>Simulação: turnos, ataque e animação</h2>
+ <div class="cols">
+  <div class="txt"><ul>
+   <li>No seu <b>turno</b>, escolha atacar o inimigo ativo na tela.</li>
+   <li>Ao atacar, o cavaleiro percorre a sequência de quadros e aplica o golpe.</li>
+   <li>A defesa reduz o dano recebido e a vida do inimigo cai até zerar.</li>
+   <li>No turno inimigo, o monstro contra-ataca após pausa temporizada.</li>
+  </ul>
+  <p class="dica" style="margin-top:12px"><b>Teste ao lado:</b> clique em <b>Atacar</b> (ou aperte <kbd>Espaço</kbd>) e veja o turno rodar.</p>
+  </div>
+  <div class="vis">
+   <canvas data-demo="turnos"></canvas>
+   <div style="display:flex;gap:10px">
+    <button id="btn-atk" style="font:700 16px var(--texto);padding:8px 18px;border:3px solid var(--tinta);border-radius:8px;background:var(--ouro);cursor:pointer;box-shadow:4px 4px 0 var(--tinta)">Atacar inimigo</button>
+    <button id="btn-reset" style="font:700 16px var(--texto);padding:8px 18px;border:3px solid var(--tinta);border-radius:8px;background:var(--creme);cursor:pointer;box-shadow:4px 4px 0 var(--tinta)">Reiniciar</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 8. TESTES UNITÁRIOS -->
+<section class="slide"><h2>Testes e isolamento das camadas</h2>
+ <div class="cols">
+  <div class="txt"><ul>
+   <li>Como <code>logica.py</code> e <code>fluxo.py</code> não dependem do Pygame, podem ser testados direto em <code>test_logica.py</code> e <code>test_fluxo.py</code>.</li>
+   <li><code>test_animador.py</code> confere troca de frames e disparo do evento de golpe.</li>
+   <li>Cada módulo cumpre seu papel isolado e coordenado com os demais.</li>
+  </ul></div>
+  <div class="vis"><pre class="code" data-hl>
+<span class="c"># test_logica.py — testando defesa sem depender de janela/Pygame</span>
+def test_reducao_por_defesa():
+    dano_base, defesa = 20, 6
+»   dano_final = max(1, dano_base - defesa)
+»   assert dano_final == 14</pre>
+  <div class="card"><p>Execute os testes no terminal dentro de <code>jogo_turnos/</code> para validar mudanças rápidas nas regras ou animações.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 9. ENCERRAMENTO -->
+<section class="slide final">
+ <h2>Cavaleiro Incansável</h2>
+ <p style="font-size:22px">Cinco módulos isolados e coordenados: <code>main.py</code>, <code>fluxo.py</code>, <code>logica.py</code>, <code>animador.py</code> e <code>recursos.py</code>.</p>
+ <div class="grade">
+  <div class="card"><h3>Executar o jogo</h3><code>python3 main.py</code><br><span style="font-size:14px">(dentro de <code>jogo_turnos/</code>)</span></div>
+  <div class="card"><h3>Sprites</h3><code>assets/cavaleiro/</code>, <code>slime/</code>, <code>goblin/</code>, <code>esqueleto/</code>, <code>orc/</code>, <code>dragao/</code> e <code>cenario.png</code>.</div>
+  <div class="card"><h3>Módulos</h3><code>main.py</code>, <code>recursos.py</code>, <code>animador.py</code>, <code>fluxo.py</code>, <code>logica.py</code>.</div>
+ </div>
+</section>
+
+</div>
+
+<div id="barra">
+ <button id="ant" title="Anterior (←)">Voltar</button>
+ <button id="prox" title="Próximo (→)">Avançar</button>
+ <div id="prog"><div></div></div>
+ <span id="cont"></span>
+ <button id="tela" title="Tela cheia (F)">Tela cheia</button>
+</div>
+
+<script>
+const PREFIXOS_ASSETS = [
+  'cavaleiro-incansavel-main/jogo_turnos/assets/',
+  'jogo_turnos/assets/',
+  'assets/',
+  ''
+];
+
+function resolverAsset(rel, aoCarregar) {
+  let idx = 0;
+  const img = new Image();
+  function tentar() {
+    if (idx >= PREFIXOS_ASSETS.length) return;
+    img.src = PREFIXOS_ASSETS[idx++] + rel;
+  }
+  img.onload = () => {
+    if (img.naturalWidth > 0 && aoCarregar) aoCarregar(img);
+  };
+  img.onerror = tentar;
+  tentar();
+  return img;
+}
+
+document.querySelectorAll('img[data-asset]').forEach(el => {
+  const rel = el.getAttribute('data-asset');
+  let idx = 0;
+  function tentar() {
+    if (idx >= PREFIXOS_ASSETS.length) return;
+    el.src = PREFIXOS_ASSETS[idx++] + rel;
+  }
+  el.onerror = tentar;
+  tentar();
+});
+
+const slides=[...document.querySelectorAll('.slide')],palco=document.getElementById('palco');
+let i=0;
+function ir(n){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('antes',k<i)});
+  document.querySelector('#prog div').style.width=((i+1)/slides.length*100)+'%';
+  document.getElementById('cont').textContent=(i+1)+' / '+slides.length;
+  history.replaceState(null,'','#'+(i+1));
+}
+document.getElementById('ant').onclick=()=>ir(i-1);
+document.getElementById('prox').onclick=()=>ir(i+1);
+document.getElementById('tela').onclick=alternarTela;
+function alternarTela(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown'].includes(e.key))ir(i+1);
+  else if(['ArrowLeft','PageUp'].includes(e.key))ir(i-1);
+  else if(e.key==='Home')ir(0);
+  else if(e.key==='End')ir(slides.length-1);
+  else if(e.key.toLowerCase()==='f')alternarTela();
+});
+function ajustar(){
+  const k=Math.min(innerWidth/1280,(innerHeight-44)/720);
+  palco.style.transform=`scale(${k})`;
+  palco.style.left=(innerWidth-1280*k)/2+'px';
+}
+addEventListener('resize',ajustar);
+
+document.querySelectorAll('pre[data-hl]').forEach(p=>{
+  const re=/(#.*$)|(f?"[^"]*")|\b(def|class|if|elif|else|for|in|not|and|or|return|self|True|False|assert|max|min|while)\b|\b(\d+\.?\d*)\b|\b([A-Za-z_]\w*)(?=\()/g;
+  p.innerHTML=p.textContent.replace(/^\n/,'').split('\n').map(l=>{
+    const hot=l.startsWith('»');if(hot)l=l.slice(1);
+    const h=l.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(re,(m,c,s,k,n,f)=>
+      c?`<span class="c">${c}</span>`:s?`<span class="s">${s}</span>`:k?`<span class="k">${k}</span>`:n?`<span class="n">${n}</span>`:`<span class="f">${f}</span>`);
+    return `<span class="ln${hot?' hot':''}">${h||' '}</span>`;
+  }).join('');
+});
+
+/* Demonstração interativa de combate por turnos com os sprites reais */
+(function(){
+  const cv=document.querySelector('canvas[data-demo="turnos"]');
+  if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width=560,H=cv.height=315;
+
+  const imgCenario=resolverAsset('cenario.png');
+  const framesCav=[0,1,2,3,4,5].map(n=>resolverAsset(`cavaleiro/sprits_atkcav${n}.png`));
+  const inimigos=[
+    {nome:'Slime',hpMax:30,atk:6,src:'slime/sprite_slime0.png'},
+    {nome:'Goblin',hpMax:45,atk:9,src:'goblin/sprite_globin0.png'},
+    {nome:'Esqueleto',hpMax:60,atk:12,src:'esqueleto/sprite_esqueleto0.png'},
+    {nome:'Orc',hpMax:80,atk:15,src:'orc/sprite_orc0.png'},
+    {nome:'Dragão',hpMax:120,atk:20,src:'dragao/sprite_dragao0.png'},
+  ].map(x=>({...x,im:resolverAsset(x.src)}));
+
+  let estado;
+  function novo(){
+    estado={
+      hpHeroi:100,hpMaxHeroi:100,
+      idxInim:0,hpInim:inimigos[0].hpMax,
+      turno:'JOGADOR',animTimer:0,frameIdx:0,
+      msg:'Seu turno! Clique em Atacar inimigo.',fim:false
+    };
+  }
+  novo();
+
+  function atacar(){
+    if(estado.fim||estado.turno!=='JOGADOR')return;
+    estado.turno='ANIM_HEROI';
+    estado.animTimer=18;
+    estado.frameIdx=0;
+  }
+
+  document.getElementById('btn-atk').onclick=atacar;
+  document.getElementById('btn-reset').onclick=novo;
+  addEventListener('keydown',e=>{
+    const ativo=cv.closest('.slide').classList.contains('on');
+    if(ativo&&e.code==='Space'){e.preventDefault();atacar();}
+  });
+
+  function passo(){
+    const inim=inimigos[estado.idxInim];
+    if(estado.turno==='ANIM_HEROI'){
+      estado.frameIdx=Math.min(framesCav.length-1,Math.floor((18-estado.animTimer)/3));
+      estado.animTimer--;
+      if(estado.animTimer<=0){
+        estado.frameIdx=0;
+        estado.hpInim=Math.max(0,estado.hpInim-15);
+        if(estado.hpInim===0){
+          if(estado.idxInim<inimigos.length-1){
+            estado.idxInim++;
+            estado.hpInim=inimigos[estado.idxInim].hpMax;
+            estado.turno='JOGADOR';
+            estado.msg=`${inim.nome} derrotado! Novo inimigo: ${inimigos[estado.idxInim].nome}.`;
+          }else{
+            estado.fim=true;
+            estado.msg='Vitória! Todos os inimigos foram derrotados.';
+          }
+        }else{
+          estado.turno='TURNO_INIMIGO';
+          estado.animTimer=28;
+          estado.msg=`Turno de ${inim.nome}...`;
+        }
+      }
+    }else if(estado.turno==='TURNO_INIMIGO'){
+      estado.animTimer--;
+      if(estado.animTimer<=0){
+        estado.hpHeroi=Math.max(0,estado.hpHeroi-inim.atk);
+        if(estado.hpHeroi===0){
+          estado.fim=true;
+          estado.msg='O cavaleiro caiu! Clique em Reiniciar.';
+        }else{
+          estado.turno='JOGADOR';
+          estado.msg=`${inim.nome} causou ${inim.atk} de dano! Seu turno.`;
+        }
+      }
+    }
+  }
+
+  function barra(x,y,w,h,atual,max,cor){
+    c.fillStyle='#1a1826';c.fillRect(x,y,w,h);
+    c.fillStyle=cor;c.fillRect(x+2,y+2,Math.max(0,(w-4)*(atual/max)),h-4);
+  }
+
+  function desenho(){
+    c.clearRect(0,0,W,H);
+    if(imgCenario.complete&&imgCenario.naturalWidth>0){
+      c.drawImage(imgCenario,0,0,W,H);
+    }else{
+      c.fillStyle='#2b2740';c.fillRect(0,0,W,H);
+    }
+    c.fillStyle='rgba(26,24,38,.55)';c.fillRect(0,0,W,H);
+
+    const inim=inimigos[estado.idxInim];
+    const heroImg=framesCav[estado.frameIdx];
+    const offsetHero=estado.turno==='ANIM_HEROI'?28:0;
+    if(heroImg&&heroImg.complete&&heroImg.naturalWidth>0){
+      c.drawImage(heroImg,85+offsetHero,120,96,96);
+    }
+    if(inim.im.complete&&inim.im.naturalWidth>0){
+      c.save();c.translate(390+96,120);c.scale(-1,1);
+      c.drawImage(inim.im,0,0,96,96);c.restore();
+    }
+
+    c.fillStyle='#fdf6e3';c.font='bold 16px sans-serif';
+    c.fillText(`Cavaleiro: ${estado.hpHeroi}/${estado.hpMaxHeroi}`,30,32);
+    barra(30,40,180,14,estado.hpHeroi,estado.hpMaxHeroi,'#49b6ff');
+
+    c.fillText(`${inim.nome}: ${estado.hpInim}/${inim.hpMax}`,340,32);
+    barra(340,40,180,14,estado.hpInim,inim.hpMax,'#d93848');
+
+    c.fillStyle='#f5b727';c.font='bold 16px sans-serif';
+    c.fillText(estado.msg,20,292);
+  }
+
+  (function ciclo(){
+    if(cv.closest('.slide').classList.contains('on'))passo();
+    desenho();
+    requestAnimationFrame(ciclo);
+  })();
+})();
+
+ajustar();
+ir((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
